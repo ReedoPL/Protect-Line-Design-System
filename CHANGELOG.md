@@ -56,6 +56,15 @@ platform's admin app, with what a few months of use there showed was missing or 
   so a state is a shape as well as a word. From Access.
 - **`.pl-alert__actions`**: buttons that act on an alert, such as "Try again", under its body.
   From Access's error alert.
+- **`body[data-scroll-locked]`**: the page does not scroll while a modal dialog is open. The rule
+  Radix injects as a `<style>`, written out, so it holds under a Content-Security-Policy that
+  forbids inline styles (Access's). Without Radix's scrollbar padding, the page may shift by a
+  scrollbar's width while the dialog is open. For the shared React parts' Dialog.
+- **`.pl-toasts`** and **`.pl-toasts__list`**: where toasts appear, bottom right, under a modal
+  dialog's scrim; an assertive list for danger and a polite one for the rest. From iLearn3.
+- **`.pl-dialog__footer .pl-hint`**: why a dialog's confirm cannot be pressed yet, at the start of
+  its footer. From gui2.
+- **`.pl-loading`**: a loading status's placeholder shapes, stacked a little apart. From Access.
 
 ### Fixed
 

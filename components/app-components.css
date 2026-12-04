@@ -742,6 +742,19 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
   background: var(--app-surface-sunken);
   border-radius: 0 0 var(--app-radius-dialog) var(--app-radius-dialog);
 }
+/* Why the confirm cannot be pressed yet, in words at the start of the footer (the shared React
+   parts' ConfirmDialog, from gui2). */
+.pl-dialog__footer .pl-hint { margin-right: auto; align-self: center; }
+
+/* While a modal dialog is open the page behind it does not scroll. Radix, under the shared React
+   parts' Dialog, marks <body> with data-scroll-locked and injects this rule as a <style>, which a
+   Content-Security-Policy without 'unsafe-inline' for styles blocks (Access's); this static copy
+   locks the page either way. Radix's measured padding for the scrollbar is not copied, so where
+   the page had a scrollbar it may shift by its width while the dialog is open. */
+body[data-scroll-locked] {
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+}
 
 /* ── Toast ────────────────────────────────────────────────────────────── */
 .pl-toast {
@@ -776,6 +789,25 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
 .pl-toast--warning { --_bg: var(--app-status-warning-bg); --_fg: var(--app-status-warning-fg); }
 .pl-toast--danger { --_bg: var(--app-status-danger-bg); --_fg: var(--app-status-danger-fg); }
 .pl-toast--attention { --_bg: var(--app-status-attention-bg); --_fg: var(--app-status-attention-fg); }
+
+/* Where toasts appear (the shared React parts' ToastRegion): the bottom right, over the page and
+   its bars but under a modal dialog's scrim, since a modal dialog hides everything outside it from
+   readers while it is open. Two lists inside, always in the page so what appears is announced:
+   an assertive one for danger and a polite one for the rest. Empty, a list takes no room; the
+   region lets presses through to the page except on a toast. */
+.pl-toasts {
+  position: fixed;
+  right: var(--spacing-md);
+  bottom: var(--spacing-md);
+  left: var(--spacing-md);
+  z-index: calc(var(--app-layer-overlay) - 1);
+  display: grid;
+  justify-items: end;
+  pointer-events: none;
+}
+.pl-toasts__list { display: grid; justify-items: end; gap: var(--spacing-xsm); }
+.pl-toasts__list:not(:empty) + .pl-toasts__list:not(:empty) { margin-top: var(--spacing-xsm); }
+.pl-toasts .pl-toast { pointer-events: auto; }
 
 .pl-close {
   display: grid;
@@ -1016,6 +1048,8 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
 .pl-skeleton--circle { width: 32px; height: 32px; border-radius: 50%; }
 .pl-skeleton--block { height: 72px; border-radius: var(--radius-sm); }
 @keyframes pl-pulse { 50% { opacity: 0.45; } }
+/* A loading status's shapes (the shared React parts' Loading, from Access): stacked, a little apart. */
+.pl-loading { display: grid; gap: var(--spacing-xsm); }
 
 @media (prefers-reduced-motion: reduce) {
   .pl-pill--live::before,
