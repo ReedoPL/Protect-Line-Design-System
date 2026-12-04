@@ -1078,6 +1078,19 @@ body[data-scroll-locked] {
   place-items: center;
 }
 .pl-empty__art img { width: 108px; height: auto; }
+/* A smaller mark in place of the art, for a list inside a page: an icon in a disc of the info
+   tint (the shared React parts' EmptyState, from Access). */
+.pl-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--spacing-xsm);
+  border-radius: 50%;
+  background: var(--app-status-info-bg);
+  color: var(--app-status-info-fg);
+}
+.pl-empty__icon svg { width: 26px; height: 26px; }
 .pl-empty__title { margin: 0; font-size: var(--app-font-size-lg); line-height: var(--app-line-height-lg); font-weight: var(--font-weight-semibold); }
 .pl-empty__body { margin: 0 0 var(--spacing-xsm); max-width: 42ch; color: var(--app-text-muted); }
 

@@ -65,6 +65,8 @@ platform's admin app, with what a few months of use there showed was missing or 
 - **`.pl-dialog__footer .pl-hint`**: why a dialog's confirm cannot be pressed yet, at the start of
   its footer. From gui2.
 - **`.pl-loading`**: a loading status's placeholder shapes, stacked a little apart. From Access.
+- **`.pl-empty__icon`**: an icon in a disc of the info tint, in place of an empty state's art.
+  From Access.
 
 ### Fixed
 
