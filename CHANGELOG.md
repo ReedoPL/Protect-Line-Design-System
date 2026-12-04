@@ -52,6 +52,10 @@ platform's admin app, with what a few months of use there showed was missing or 
   page so the error is announced when it arrives; empty, it takes no room. From iLearn3.
 - **`.pl-choice-group`**: checkboxes or radios under one question, a fieldset with its legend.
   From iLearn3.
+- **A pill with an icon**: an inline `<svg>` first in a `.pl-pill` takes the place of the dot,
+  so a state is a shape as well as a word. From Access.
+- **`.pl-alert__actions`**: buttons that act on an alert, such as "Try again", under its body.
+  From Access's error alert.
 
 ### Fixed
 

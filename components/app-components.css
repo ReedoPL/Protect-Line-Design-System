@@ -476,6 +476,11 @@
 .pl-pill--live::before { animation: pl-breathe 1.6s ease-in-out infinite; }
 @keyframes pl-breathe { 50% { opacity: 0.35; transform: scale(0.75); } }
 
+/* A pill with an icon (a tick, a cross) in place of the dot, so a state is a shape as well as a
+   word. The icon is decoration beside the word: aria-hidden. From Access. */
+.pl-pill:has(> svg)::before { content: none; }
+.pl-pill > svg { width: 14px; height: 14px; flex: none; }
+
 /* ── Segmented control ────────────────────────────────────────────────── */
 /* Two to five choices of one thing, all in view: a period (Today, This week, Month), a
    chart's unit (Count, Share). Buttons with aria-pressed, or role="radio" with
@@ -686,6 +691,8 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
    Written at the bare-link rule's specificity so it wins; the underline keeps the link recognisable. */
 .pl-app .pl-alert a:not([class]), .pl-app .pl-alert a:not([class]):hover { color: var(--app-text); text-decoration: underline; }
 .pl-alert__title { font-weight: var(--font-weight-semibold); }
+/* Buttons that act on the alert ("Try again"), under its body, in the text column. */
+.pl-alert__actions { grid-column: -2 / -1; display: flex; flex-wrap: wrap; gap: var(--spacing-xsm); margin-top: var(--app-space-6); }
 .pl-alert__body { color: var(--app-text-muted); font-size: var(--app-font-size-sm); line-height: var(--app-line-height-sm); }
 .pl-alert--success { --_bg: var(--app-status-success-bg); --_fg: var(--app-status-success-fg); --_bd: var(--app-status-success-border); }
 .pl-alert--warning { --_bg: var(--app-status-warning-bg); --_fg: var(--app-status-warning-fg); --_bd: var(--app-status-warning-border); }
