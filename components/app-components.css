@@ -593,6 +593,7 @@
 .pl-table .is-num { text-align: right; font-family: var(--font-mono); font-size: 0.96em; font-variant-numeric: tabular-nums slashed-zero; }
 .pl-table th.is-num { font-family: var(--font-primary); font-size: var(--app-font-size-xs); }
 .pl-table .is-check { width: 1%; padding-right: 0; }
+.pl-table td.is-wrap { white-space: normal; min-width: 8rem; max-width: 22rem; padding-block: var(--spacing-xsm); }
 .pl-table .is-muted { color: var(--app-text-muted); }
 .pl-table .is-primary { font-weight: var(--font-weight-medium); }
 
