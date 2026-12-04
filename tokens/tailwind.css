@@ -94,6 +94,7 @@
   --color-line-subtle: var(--app-border-subtle);
   --color-line: var(--app-border);
   --color-line-strong: var(--app-border-strong);
+  --color-switch-off: var(--app-switch-off);
   --color-fg: var(--app-text);
   --color-fg-muted: var(--app-text-muted);
   --color-fg-subtle: var(--app-text-subtle);

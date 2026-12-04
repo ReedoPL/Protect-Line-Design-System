@@ -469,6 +469,10 @@
             "$description": "Form-control boundaries: inputs, checkboxes, radios (5.08:1 on white)."
           }
         },
+        "switch-off": {
+          "$value": "{color.dark-blue.400}",
+          "$description": "The off track of a switch (non-text, 3:1 needed): the same as the strong border."
+        },
         "text": {
           "default": {
             "$value": "{color.navy}",
@@ -697,6 +701,10 @@
             "$value": "{color.dark-blue.400}",
             "$description": "Form-control boundaries (3.71:1 on navy, 3.35:1 on raised)."
           }
+        },
+        "switch-off": {
+          "$value": "{color.dark-blue.300}",
+          "$description": "The off track of a switch: one step lighter than the strong border, for 3:1 against a raised or selected row."
         },
         "text": {
           "default": { "$value": "{color.dark-blue.50}" },

@@ -368,7 +368,7 @@
   height: 20px;
   margin: 0;
   border-radius: var(--app-radius-pill);
-  background: var(--app-border-strong);
+  background: var(--app-switch-off);
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }
