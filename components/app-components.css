@@ -1021,7 +1021,8 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
   .pl-pill--live::before,
   .pl-skeleton,
   .pl-progress--indeterminate .pl-progress__fill { animation: none; }
-  .pl-spinner { animation-duration: 2.4s; }
+  /* No spinning: a still ring (the same shape, no movement). The busy state is also carried in words by the control or page. */
+  .pl-spinner { animation: none; border-top-color: var(--app-accent-strong); }
 }
 
 /* ── Empty state ──────────────────────────────────────────────────────── */
