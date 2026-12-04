@@ -44,6 +44,14 @@ platform's admin app, with what a few months of use there showed was missing or 
 - **`--app-switch-off`**: the off track of `.pl-switch`, the strong border in light mode and
   one step lighter in dark. From iLearn3.
 - **`.pl-tabs--scroll`**: a tab row that stays on one line and scrolls sideways (see Changed).
+- **`.pl-sr-only`**: text a screen reader reads and the page does not show. All three apps had
+  their own (`app-sr-only`, `visually-hidden`, Tailwind's `sr-only`). For the shared React parts.
+- **`.pl-label-row`**: a field's label with something beside it, such as an information button.
+  From iLearn3.
+- **`.pl-field__live`**: the polite live region a field's error is written into, always in the
+  page so the error is announced when it arrives; empty, it takes no room. From iLearn3.
+- **`.pl-choice-group`**: checkboxes or radios under one question, a fieldset with its legend.
+  From iLearn3.
 
 ### Fixed
 

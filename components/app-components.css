@@ -79,6 +79,21 @@
 .pl-link:hover { color: var(--app-text-link-hover); text-decoration-thickness: 2px; }
 .pl-link:disabled { color: var(--app-text-disabled); text-decoration: none; cursor: not-allowed; }
 
+/* Read by a screen reader, not shown: a word that the look already says, such as "Loading" beside
+   a spinner. Not for anything a sighted keyboard user needs to see. */
+.pl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ── Type ─────────────────────────────────────────────────────────────── */
 .pl-text-caption { font-size: var(--app-font-size-xs); line-height: var(--app-line-height-xs); color: var(--app-text-subtle); }
 .pl-text-table { font-size: var(--app-font-size-sm); line-height: var(--app-line-height-sm); }
@@ -215,6 +230,16 @@
 }
 .pl-error svg { width: 14px; height: 14px; flex: none; margin-top: 1px; }
 
+/* A label with something beside it (an information button, a link). */
+.pl-label-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xsm); }
+.pl-label-row > .pl-label { margin: 0; }
+
+/* The polite live region a field's error is written into. It is always in the page, so a screen
+   reader is told when an error arrives (WCAG 3.3.1, 4.1.3); while empty it takes no room and
+   gives back the field's gap. From iLearn3. */
+.pl-field__live { min-width: 0; }
+.pl-field__live:empty { height: 0; margin-top: calc(-1 * var(--app-space-6)); pointer-events: none; }
+
 .pl-input,
 .pl-textarea,
 .pl-select select {
@@ -306,6 +331,11 @@
   cursor: pointer;
 }
 .pl-choice__hint { display: block; font-size: var(--app-font-size-xs); line-height: var(--app-line-height-xs); color: var(--app-text-subtle); }
+
+/* Checkboxes or radios under one question: a fieldset, named by its legend. From iLearn3. */
+.pl-choice-group { display: grid; gap: var(--spacing-xsm); min-width: 0; margin: 0; padding: 0; border: 0; }
+.pl-choice-group > legend { padding: 0; margin-bottom: var(--app-space-6); }
+.pl-choice-group > .pl-field__live:empty { margin-top: calc(-1 * var(--spacing-xsm)); }
 
 .pl-check,
 .pl-radio {
