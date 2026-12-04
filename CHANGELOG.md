@@ -68,6 +68,9 @@ platform's admin app, with what a few months of use there showed was missing or 
 - A wide table in a chat reply set the width of the whole message, which ran off the side
   of a phone. The table now scrolls inside the message, as its comment always said it did.
 - `.pl-scrim` now sets its own layer (`--app-layer-overlay`).
+- Under reduced motion `.pl-spinner` still turned, only slower (2.4s a turn), which is motion that
+  repeats. It now stops and shows a still ring; the control or page carries the busy state in words
+  (TECH-83). From iLearn3.
 - An alert with no icon kept an empty first column; its title and body now span the alert.
   From iLearn3.
 - A bare link inside an alert was 4.45:1 on the danger and 4.49:1 on the warning background in
