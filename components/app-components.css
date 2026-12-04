@@ -501,6 +501,9 @@
   flex-wrap: wrap;
   row-gap: 0;
 }
+/* Opt-in: one line that scrolls sideways. The app keeps the selected tab in view (scrollIntoView). */
+.pl-tabs--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.pl-tabs--scroll::-webkit-scrollbar { display: none; }
 
 .pl-tab {
   position: relative;

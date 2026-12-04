@@ -40,6 +40,10 @@ platform's admin app, with what a few months of use there showed was missing or 
   on every pull request.
 - `build-tokens.js --check` now fails when the component CSS reads a custom property that
   is not a token.
+- **`.pl-table td.is-wrap`**: a cell that wraps, between 8rem and 22rem wide. From iLearn3.
+- **`--app-switch-off`**: the off track of `.pl-switch`, the strong border in light mode and
+  one step lighter in dark. From iLearn3.
+- **`.pl-tabs--scroll`**: a tab row that stays on one line and scrolls sideways (see Changed).
 
 ### Fixed
 
@@ -52,9 +56,20 @@ platform's admin app, with what a few months of use there showed was missing or 
 - A wide table in a chat reply set the width of the whole message, which ran off the side
   of a phone. The table now scrolls inside the message, as its comment always said it did.
 - `.pl-scrim` now sets its own layer (`--app-layer-overlay`).
+- An alert with no icon kept an empty first column; its title and body now span the alert.
+  From iLearn3.
+- A bare link inside an alert was 4.45:1 on the danger and 4.49:1 on the warning background in
+  dark mode. Links in an alert now take the alert's text colour, underlined: 11:1 or better on
+  every tone in both modes. From iLearn3.
+- A switch that was off on a selected row in dark mode was 2.68:1 against the row, under the 3:1
+  a control needs. It is now 5.26:1 (`--app-switch-off`). Light mode is unchanged. From iLearn3.
 
 ### Changed — check when moving up from a commit before this release
 
+- **Tabs wrap instead of scrolling.** A `.pl-tabs` row too long for its width now wraps onto a
+  second line, so no tab is hidden behind a scroll with no scrollbar. An app that wants the
+  old single scrolling line adds `.pl-tabs--scroll` and keeps the selected tab in view. From
+  iLearn3; the scroll option is for gui2.
 - **Fonts are a separate file.** `app-tokens.css` no longer imports Google Fonts. Link
   `app-fonts.css` as well, or host the fonts in the app. An app that stripped the import
   when copying the file (gui2 did) can stop doing so.

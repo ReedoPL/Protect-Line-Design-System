@@ -494,7 +494,7 @@ The same code also uses `NAVY_LIFT #1E175C` (use `--app-surface-raised`, `#18124
 | Fields | `.pl-field`, `.pl-label`, `.pl-hint`, `.pl-error`, `.pl-input`, `.pl-input-group`, `.pl-textarea`, `.pl-select` (wraps a native select) |
 | Choices | `.pl-choice` with `.pl-check`, `.pl-radio`, or `.pl-switch` (`role="switch"`) |
 | Table | `.pl-table-frame`, `.pl-table-toolbar`, `.pl-table-scroll`, `.pl-table`, `.is-num`, `.pl-sort` with `aria-sort`, `tr[aria-selected="true"]`, `.pl-table__empty`, `.pl-table-footer`, `.pl-id` |
-| Tabs | `.pl-tabs`, `.pl-tab[aria-selected]` |
+| Tabs | `.pl-tabs`, `.pl-tab[aria-selected]`. A row too long for its width wraps onto a second line; `.pl-tabs--scroll` keeps one line that scrolls sideways, and the app then keeps the selected tab in view |
 | Status | `.pl-pill` + `--info` / `--success` / `--warning` / `--danger` / `--attention`, `--solid`, `--live`; `.pl-badge` |
 | Feedback | `.pl-alert`, `.pl-toast`, `.pl-progress`, `.pl-spinner`, `.pl-skeleton`, `.pl-empty` |
 | Overlay | `.pl-scrim`, `.pl-dialog` (480px) + `--lg` (720px) / `--xl` (880px). A dialog taller than the window keeps its title and buttons in view and scrolls its body |
