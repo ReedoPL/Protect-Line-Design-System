@@ -647,6 +647,7 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
   background: var(--_bg);
   color: var(--app-text);
 }
+.pl-alert:not(:has(> svg)) { grid-template-columns: minmax(0, 1fr); } /* no icon: title above body, not two columns */
 .pl-alert > svg { grid-row: span 2; width: 18px; height: 18px; margin-top: 1px; color: var(--_fg); }
 .pl-alert__title { font-weight: var(--font-weight-semibold); }
 .pl-alert__body { color: var(--app-text-muted); font-size: var(--app-font-size-sm); line-height: var(--app-line-height-sm); }
