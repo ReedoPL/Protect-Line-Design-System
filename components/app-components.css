@@ -497,10 +497,10 @@
   display: flex;
   gap: var(--spacing-lg);
   border-bottom: 1px solid var(--app-border);
-  overflow-x: auto;
-  scrollbar-width: none;
+  /* A long row wraps onto a second line, so no tab is ever cut off or hidden behind a scroll. */
+  flex-wrap: wrap;
+  row-gap: 0;
 }
-.pl-tabs::-webkit-scrollbar { display: none; }
 
 .pl-tab {
   position: relative;
