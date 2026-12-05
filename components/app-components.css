@@ -542,6 +542,13 @@
 /* Opt-in: one line that scrolls sideways. The app keeps the selected tab in view (scrollIntoView). */
 .pl-tabs--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .pl-tabs--scroll::-webkit-scrollbar { display: none; }
+/* A scrolling row clips what sticks out of it (overflow-x: auto makes overflow-y auto too), so a
+   focus ring drawn outside a tab lost its top, bottom and outer side. In this row the ring is drawn
+   inside the tab, which is given a little room at each side for it, and the selected tab's bar
+   sits inside the row rather than 1px over its rule. */
+.pl-tabs--scroll .pl-tab { padding-inline: var(--spacing-xsm); }
+.pl-tabs--scroll .pl-tab:focus-visible { outline-offset: calc(-1 * var(--app-focus-width)); }
+.pl-tabs--scroll .pl-tab[aria-selected="true"]::after { bottom: 0; }
 
 .pl-tab {
   position: relative;

@@ -81,6 +81,10 @@ platform's admin app, with what a few months of use there showed was missing or 
 
 ### Fixed
 
+- In a scrolling tab row (`.pl-tabs--scroll`) the focus ring lost its top, bottom and outer side,
+  and the selected tab's bar lost a pixel, because the row clips what sticks out of it. In that
+  row the ring is now drawn inside the tab, each tab has `--spacing-xsm` at each side, and the
+  bar sits inside the row. Found by a browser check of the shared React Tabs (STD-13).
 - A dialog taller than the window was cut off top and bottom. It now keeps its title and
   buttons in view and scrolls its body.
 - A table in a chat reply had a 1.2:1 grid that could not be seen. It now has a full grid in
