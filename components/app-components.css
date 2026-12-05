@@ -485,7 +485,9 @@
 /* Two to five choices of one thing, all in view: a period (Today, This week, Month), a
    chart's unit (Count, Share). Buttons with aria-pressed, or role="radio" with
    aria-checked inside a role="radiogroup". Tabs change what the page shows; this changes
-   how the same thing is shown. Past five choices, use a select. */
+   how the same thing is shown. Past five choices, use a select. The same row also draws a
+   second level of tabs inside a tab: role="tab" buttons with aria-selected inside a
+   role="tablist" (the shared React parts' Tabs, variant "segmented"). */
 .pl-segmented {
   --_h: var(--app-control-height-md);
   display: inline-flex;
@@ -517,7 +519,8 @@
 .pl-segmented > button:hover { color: var(--app-text); }
 /* The chosen one is a raised chip with an edge: weight and the edge carry it, not colour alone. */
 .pl-segmented > button[aria-pressed="true"],
-.pl-segmented > button[aria-checked="true"] {
+.pl-segmented > button[aria-checked="true"],
+.pl-segmented > button[aria-selected="true"] {
   background: var(--app-surface);
   color: var(--app-text);
   font-weight: var(--font-weight-semibold);
@@ -588,7 +591,39 @@
 }
 .pl-table-toolbar__title { font-weight: var(--font-weight-semibold); margin-right: auto; display: flex; align-items: center; gap: var(--spacing-xsm); }
 
-.pl-table-scroll { overflow-x: auto; }
+/* Positioned, so a visually hidden label inside a scrolled table (.pl-sr-only is absolute)
+   stays inside the scroll instead of widening the page by the table's width. From Access. */
+.pl-table-scroll { overflow-x: auto; position: relative; }
+/* A wide table's frame (the shared React parts' TableScroll, from Access): while the table is
+   wider than its frame, an edge fades in on each side with more columns (data-more-left,
+   data-more-right, set by the part), and a hint under the table says so in words, since an
+   edge alone is easy to miss. The scroller is a tab stop only then; its ring is drawn inside
+   it, as the frame clips anything outside. The edge is the text colour at 16% opacity. */
+.pl-table-scroll-wrap { position: relative; min-width: 0; }
+.pl-table-scroll:focus-visible { outline-offset: calc(-1 * var(--app-focus-width)); }
+.pl-table-scroll-wrap::before,
+.pl-table-scroll-wrap::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: var(--spacing-lg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+.pl-table-scroll-wrap::before { left: 0; background: linear-gradient(to right, var(--app-text), transparent); }
+.pl-table-scroll-wrap::after { right: 0; background: linear-gradient(to left, var(--app-text), transparent); }
+.pl-table-scroll-wrap[data-more-left]::before,
+.pl-table-scroll-wrap[data-more-right]::after { opacity: 0.16; }
+.pl-table-scroll__hint {
+  margin: 0;
+  padding: var(--spacing-xsm) var(--spacing-md);
+  border-top: 1px solid var(--app-border-subtle);
+  font-size: var(--app-font-size-xs);
+  color: var(--app-text-muted);
+}
 
 .pl-table {
   width: 100%;
@@ -634,6 +669,8 @@
 .pl-table td.is-wrap { white-space: normal; min-width: 8rem; max-width: 22rem; padding-block: var(--spacing-xsm); }
 .pl-table .is-muted { color: var(--app-text-muted); }
 .pl-table .is-primary { font-weight: var(--font-weight-medium); }
+/* A row header (th scope="row") names its row to a screen reader; it looks like any other cell. */
+.pl-table tbody th { font-weight: inherit; }
 
 /* Sortable header: a real button inside the th; aria-sort on the th. */
 .pl-sort {
@@ -670,6 +707,8 @@ th[aria-sort="descending"] .pl-sort svg { transform: rotate(180deg); }
   font-size: var(--app-font-size-xs);
   color: var(--app-text-subtle);
 }
+/* Previous and Next in a table's foot (the shared React parts' Pager, from gui2). */
+.pl-pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xsm); }
 
 /* ── Alert (inline) ───────────────────────────────────────────────────── */
 .pl-alert {

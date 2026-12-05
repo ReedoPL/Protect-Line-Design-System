@@ -67,6 +67,17 @@ platform's admin app, with what a few months of use there showed was missing or 
 - **`.pl-loading`**: a loading status's placeholder shapes, stacked a little apart. From Access.
 - **`.pl-empty__icon`**: an icon in a disc of the info tint, in place of an empty state's art.
   From Access.
+- **`.pl-segmented > button[aria-selected="true"]`**: the segmented row also draws a second level
+  of tabs, `role="tab"` buttons in a `role="tablist"`, the chosen one as for `aria-pressed`. In
+  place of iLearn3's local `pl-segtab`.
+- **`.pl-table-scroll-wrap`** and **`.pl-table-scroll__hint`**: while a table is wider than its
+  frame, an edge fades in on each side with more columns (the text colour at 16% opacity) and a
+  hint under it says so in words; the scroller's focus ring is drawn inside it. `.pl-table-scroll`
+  is now positioned, so a visually hidden label in a scrolled table cannot widen the page. From
+  Access.
+- **`.pl-table tbody th`**: a row header names its row to a screen reader and looks like any
+  other cell.
+- **`.pl-pager`**: Previous and Next in a table's foot. From gui2 and iLearn3.
 
 ### Fixed
 
